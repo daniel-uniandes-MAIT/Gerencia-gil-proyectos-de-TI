@@ -308,6 +308,7 @@ function renderSlide(slide, index, theme) {
               </div>
               <span class="badge theme-badge rounded-pill">${index + 1}/${theme.slides.length}</span>
             </div>
+            <p class="slide-summary mb-3">${slide.summary}</p>
             <ul class="mb-4 ps-3 slide-copy">
               ${slide.points.map((point) => `<li class="mb-2">${point}</li>`).join("")}
             </ul>
@@ -486,4 +487,3 @@ if (page === "weeks") {
 } else {
   renderHome();
 }
-

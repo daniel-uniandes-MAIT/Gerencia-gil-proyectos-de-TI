@@ -192,6 +192,12 @@ h5,
   color: var(--muted);
 }
 
+.slide-summary {
+  color: #d8e3ff;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
 .context-list .list-group-item {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
@@ -268,4 +274,3 @@ h5,
     max-height: 500px;
   }
 }
-
