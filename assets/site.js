@@ -47,7 +47,7 @@ function renderFooter() {
     <footer class="container py-4 pb-5">
       <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 border-top border-secondary pt-3">
         <div class="footer-note">
-          Material versionado por semanas, temas e infografias. Cada pieza conserva su .md y su imagen.
+          Material versionado por semanas, temas e infografias. Cada pieza conserva su imagen y su resumen.
         </div>
         <div class="footer-note">
           Pensado para publicar en GitHub Pages con Bootstrap y carouseles.
@@ -89,7 +89,7 @@ function renderHero(title, subtitle, description, actions = []) {
               </div>
               <div class="badge-soft">
                 <span class="mini-pill">Versiones</span>
-                <span>MD + PNG por tema</span>
+                <span>PNG por tema</span>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ function renderHome() {
             <div class="section-label mb-2">Ruta de trabajo</div>
             <h2 class="h1 mb-2">La informacion no queda embutida: se publica por semana y por tema</h2>
             <p class="mb-0" style="color: var(--muted);">
-              El repositorio conserva los contextos en markdown y las piezas visuales en carpetas versionadas.
+              El repositorio conserva los contextos y las piezas visuales en carpetas versionadas.
               La web solo presenta la vista navegable para estudiantes y revisiones rapidas.
             </p>
           </div>
@@ -164,7 +164,6 @@ function renderHome() {
                       <p class="theme-summary mb-3">${theme.summary}</p>
                       <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-sm btn-accent" href="${joinBase("semanas/semana_01/index.html")}#${theme.id}">Ver tema</a>
-                        <a class="btn btn-sm btn-outline-soft" href="${joinBase(theme.context[0].path)}" target="_blank" rel="noreferrer">Contexto</a>
                       </div>
                     </div>
                   </div>
@@ -224,15 +223,15 @@ function renderWeeksHub() {
 
       <section class="glass p-4 p-lg-5 mb-4">
         <div class="row g-3 align-items-stretch">
-          <div class="col-lg-8">
-            <div class="stat-card h-100">
-              <div class="section-label mb-2">Semana disponible</div>
-              <h2 class="h1 mb-3">${weeks[0].title}: ${weeks[0].subtitle}</h2>
-              <p class="mb-4" style="color: var(--muted);">${weeks[0].overview}</p>
+        <div class="col-lg-8">
+          <div class="stat-card h-100">
+            <div class="section-label mb-2">Semana disponible</div>
+            <h2 class="h1 mb-3">${weeks[0].title}: ${weeks[0].subtitle}</h2>
+            <p class="mb-4" style="color: var(--muted);">${weeks[0].overview}</p>
               <div class="d-flex flex-wrap gap-2">
                 <span class="badge-soft"><span class="mini-pill">Temas</span> ${countThemes(weeks[0])}</span>
                 <span class="badge-soft"><span class="mini-pill">Infografias</span> ${countInfographics(weeks[0])}</span>
-                <span class="badge-soft"><span class="mini-pill">Contextos</span> ${countContextFiles(weeks[0])}</span>
+                <span class="badge-soft"><span class="mini-pill">Recursos</span> ${countContextFiles(weeks[0])}</span>
               </div>
             </div>
           </div>
@@ -242,7 +241,7 @@ function renderWeeksHub() {
               <ul class="mb-0 ps-3" style="color: var(--muted);">
                 <li>Semana por carpeta.</li>
                 <li>Tema por subcarpeta.</li>
-                <li>Infografia con su .md y su imagen.</li>
+                <li>Infografia con su imagen y su resumen.</li>
                 <li>Vista web con Bootstrap y carousel.</li>
               </ul>
             </div>
@@ -281,29 +280,10 @@ function renderWeeksHub() {
 }
 
 function renderSlide(slide, index, theme) {
-  const contextLinks = theme.context
-    .map(
-      (item) =>
-        `<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="${joinBase(item.path)}" target="_blank" rel="noreferrer">
-          <span>${item.label}</span>
-          <span class="small opacity-75">MD</span>
-        </a>`
-    )
-    .join("");
-
   return `
     <div class="carousel-item ${index === 0 ? "active" : ""}">
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-8">
-          <div class="infographic-shell h-100">
-            <img class="infographic-image" src="${joinBase(slide.image)}" alt="${slide.title}" loading="lazy">
-          </div>
-          <div class="mt-3">
-            <div class="section-label mb-2">Resumen</div>
-            <p class="slide-summary mb-0">${slide.summary}</p>
-          </div>
-        </div>
-        <div class="col-lg-4">
+      <div class="row g-4">
+        <div class="col-12">
           <div class="stat-card h-100">
             <div class="d-flex justify-content-between gap-3 mb-3">
               <div>
@@ -312,17 +292,14 @@ function renderSlide(slide, index, theme) {
               </div>
               <span class="badge theme-badge rounded-pill">${index + 1}/${theme.slides.length}</span>
             </div>
-            <ul class="mb-4 ps-3 slide-copy">
+            <div class="infographic-shell mb-3">
+              <img class="infographic-image" src="${joinBase(slide.image)}" alt="${slide.title}" loading="lazy">
+            </div>
+            <div class="section-label mb-2">Resumen</div>
+            <p class="slide-summary mb-4">${slide.summary}</p>
+            <ul class="mb-0 ps-3 slide-copy">
               ${slide.points.map((point) => `<li class="mb-2">${point}</li>`).join("")}
             </ul>
-            <div class="d-flex flex-wrap gap-2 mb-4">
-              <a class="btn btn-accent" href="${joinBase(slide.image)}" target="_blank" rel="noreferrer">Abrir imagen</a>
-              <a class="btn btn-outline-soft" href="${joinBase(slide.md)}" target="_blank" rel="noreferrer">Abrir MD</a>
-            </div>
-            <div class="section-label mb-2">Contexto vinculado</div>
-            <div class="list-group context-list">
-              ${contextLinks}
-            </div>
           </div>
         </div>
       </div>
@@ -396,7 +373,7 @@ function renderWeek() {
         <div class="col-md-4">
           <div class="stat-card">
             <div class="stat-number">${countInfographics(week)}</div>
-            <div class="stat-label">Infografias con imagen y markdown</div>
+            <div class="stat-label">Infografias con imagen</div>
           </div>
         </div>
         <div class="col-md-4">
@@ -447,7 +424,7 @@ function renderCatalog() {
       ${renderHero(
         "Catalogo de infografias",
         "Vista rapida de todo el material publicado",
-        "Este catalogo concentra cada tema con acceso directo a su pagina de semana, su markdown y su imagen. Es una capa de acceso rapido para revisar versiones y compartir enlaces.",
+        "Este catalogo concentra cada tema con acceso directo a su pagina de semana y a la vista de su contenido. Es una capa de acceso rapido para revisar versiones y compartir enlaces.",
         [
           { label: "Volver al inicio", href: joinBase("index.html"), primary: true },
           { label: "Ver semana 1", href: joinBase("semanas/semana_01/index.html"), primary: false },
@@ -466,8 +443,6 @@ function renderCatalog() {
                     <p class="theme-summary mb-3">${theme.summary}</p>
                     <div class="d-flex flex-wrap gap-2 mt-auto">
                       <a class="btn btn-sm btn-accent" href="${joinBase(`semanas/${week.id}/index.html`)}#${theme.id}">Abrir tema</a>
-                      <a class="btn btn-sm btn-outline-soft" href="${joinBase(theme.slides[0].image)}" target="_blank" rel="noreferrer">Imagen</a>
-                      <a class="btn btn-sm btn-outline-soft" href="${joinBase(theme.slides[0].md)}" target="_blank" rel="noreferrer">MD</a>
                     </div>
                   </div>
                 </article>
