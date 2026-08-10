@@ -168,6 +168,37 @@ h5,
   color: var(--muted);
 }
 
+.week-tabs {
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.week-tabs .nav-link {
+  border: 1px solid transparent;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.week-tabs .nav-link:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.week-tabs .nav-link.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line) var(--line) transparent;
+}
+
+.week-tabs .nav-link:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(104, 213, 199, 0.2);
+}
+
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
   filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));

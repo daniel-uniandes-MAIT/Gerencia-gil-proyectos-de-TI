@@ -208,74 +208,98 @@ function renderHome() {
 }
 
 function renderWeeksHub() {
+  const weekTabs = weeks
+    .map(
+      (week, index) => `
+        <button
+          class="nav-link ${index === 0 ? "active" : ""}"
+          id="${week.id}-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#${week.id}-pane"
+          type="button"
+          role="tab"
+          aria-controls="${week.id}-pane"
+          aria-selected="${index === 0 ? "true" : "false"}"
+        >
+          ${week.title}
+        </button>
+      `
+    )
+    .join("");
+
+  const weekPanels = weeks
+    .map(
+      (week, index) => `
+        <div
+          class="tab-pane fade ${index === 0 ? "show active" : ""}"
+          id="${week.id}-pane"
+          role="tabpanel"
+          aria-labelledby="${week.id}-tab"
+          tabindex="0"
+        >
+          ${renderWeekBody(week)}
+        </div>
+      `
+    )
+    .join("");
+
   app.innerHTML = `
     ${renderNav("weeks")}
     <main class="container py-4 py-lg-5">
       ${renderHero(
         "Semanas del curso",
-        "Navegacion semanal y tematica",
-        "Esta vista agrupa lo disponible por semana. La semana 1 ya esta convertida en una experiencia navegable con resumen, carouseles y enlaces a cada pieza versionada.",
+        "Una pestaña por semana",
+        "Cada pestaña concentra los temas de una semana y despliega, dentro de cada tema, su carrusel de infografias con el resumen debajo de cada imagen.",
         [
           { label: "Volver al inicio", href: joinBase("index.html"), primary: true },
           { label: "Abrir semana 1", href: joinBase("semanas/semana_01/index.html"), primary: false },
         ]
       )}
 
-      <section class="glass p-4 p-lg-5 mb-4">
-        <div class="row g-3 align-items-stretch">
-        <div class="col-lg-8">
-          <div class="stat-card h-100">
-            <div class="section-label mb-2">Semana disponible</div>
-            <h2 class="h1 mb-3">${weeks[0].title}: ${weeks[0].subtitle}</h2>
-            <p class="mb-4" style="color: var(--muted);">${weeks[0].overview}</p>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="badge-soft"><span class="mini-pill">Temas</span> ${countThemes(weeks[0])}</span>
-                <span class="badge-soft"><span class="mini-pill">Infografias</span> ${countInfographics(weeks[0])}</span>
-                <span class="badge-soft"><span class="mini-pill">Recursos</span> ${countContextFiles(weeks[0])}</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="stat-card h-100">
-              <div class="section-label mb-2">Mecanica</div>
-              <ul class="mb-0 ps-3" style="color: var(--muted);">
-                <li>Semana por carpeta.</li>
-                <li>Tema por subcarpeta.</li>
-                <li>Infografia con su imagen y su resumen.</li>
-                <li>Vista web con Bootstrap y carousel.</li>
-              </ul>
-            </div>
-          </div>
+      <section class="glass p-3 p-lg-4 mb-4">
+        <ul class="nav week-tabs nav-tabs gap-2" id="weekTabs" role="tablist">
+          ${weekTabs}
+        </ul>
+        <div class="tab-content pt-4">
+          ${weekPanels}
         </div>
       </section>
-
-      <div class="d-grid gap-4">
-        ${weeks
-          .map(
-            (week) => `
-              <article class="theme-card p-0">
-                <div class="card-body">
-                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-                    <div>
-                      <div class="section-label mb-2">${week.status}</div>
-                      <h2 class="h2 mb-2">${week.title}</h2>
-                      <p class="mb-0" style="color: var(--muted);">${week.subtitle}</p>
-                    </div>
-                    <a class="btn btn-accent" href="${joinBase(`${week.path}index.html`)}">Abrir semana</a>
-                  </div>
-                  <div class="d-flex flex-wrap gap-2 mb-3">
-                    <span class="badge-soft"><span class="mini-pill">Temas</span> ${countThemes(week)}</span>
-                    <span class="badge-soft"><span class="mini-pill">Infografias</span> ${countInfographics(week)}</span>
-                  </div>
-                  <p class="theme-summary mb-0">${week.overview}</p>
-                </div>
-              </article>
-            `
-          )
-          .join("")}
-      </div>
     </main>
     ${renderFooter()}
+  `;
+}
+
+function renderWeekBody(week) {
+  return `
+    <section class="row g-3 align-items-stretch mb-4">
+      <div class="col-lg-8">
+        <div class="stat-card h-100">
+          <div class="section-label mb-2">Semana disponible</div>
+          <h2 class="h1 mb-3">${week.title}: ${week.subtitle}</h2>
+          <p class="mb-4" style="color: var(--muted);">${week.overview}</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge-soft"><span class="mini-pill">Temas</span> ${countThemes(week)}</span>
+            <span class="badge-soft"><span class="mini-pill">Infografias</span> ${countInfographics(week)}</span>
+            <span class="badge-soft"><span class="mini-pill">Recursos</span> ${countContextFiles(week)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="stat-card h-100">
+          <div class="section-label mb-2">Mecanica</div>
+          <ul class="mb-0 ps-3" style="color: var(--muted);">
+            <li>Una pestaña por semana.</li>
+            <li>Cada tematica contiene su carrusel.</li>
+            <li>Cada infografia muestra su resumen debajo.</li>
+            <li>La navegacion se mantiene dentro de la misma pagina.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="d-grid gap-4">
+      ${week.themes.map((theme) => renderTheme(theme, week)).join("")}
+    </div>
   `;
 }
 
@@ -355,56 +379,14 @@ function renderWeek() {
     <main class="container py-4 py-lg-5">
       ${renderHero(
         `${week.title} en detalle`,
-        week.subtitle,
+        "Tema y carruseles en una sola vista",
         week.overview,
         [
           { label: "Volver al hub", href: joinBase("semanas/index.html"), primary: true },
           { label: "Ir al inicio", href: joinBase("index.html"), primary: false },
         ]
       )}
-
-      <section class="row g-3 mb-4">
-        <div class="col-md-4">
-          <div class="stat-card">
-            <div class="stat-number">${countThemes(week)}</div>
-            <div class="stat-label">Temas agrupados</div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="stat-card">
-            <div class="stat-number">${countInfographics(week)}</div>
-            <div class="stat-label">Infografias con imagen</div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="stat-card">
-            <div class="stat-number">${countContextFiles(week)}</div>
-            <div class="stat-label">Contextos reutilizables y versionados</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="glass p-4 p-lg-5 mb-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
-          <div>
-            <div class="section-label mb-2">Mapa de la semana</div>
-            <h2 class="h1 mb-0">Cada tema tiene su propio carrusel</h2>
-          </div>
-          <div class="footer-note">Usa el carousel solo para recorrer piezas dentro del tema, no como unica navegacion.</div>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-          ${week.themes
-            .map(
-              (theme) =>
-                `<a class="badge-soft text-decoration-none" href="#${theme.id}"><span class="mini-pill">Tema</span> ${theme.title}</a>`
-            )
-            .join("")}
-        </div>
-      </section>
-
-      <div class="d-grid gap-4">
-        ${week.themes.map((theme) => renderTheme(theme, week)).join("")}
-      </div>
+      ${renderWeekBody(week)}
     </main>
     ${renderFooter()}
   `;
