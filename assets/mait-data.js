@@ -45,7 +45,7 @@ export const weeks = [
           {
             title: "Programa del curso",
             summary:
-              "Esta infografia resume la arquitectura completa de la asignatura y permite ubicar de un vistazo el objetivo general, la ruta de aprendizaje y la secuencia de semanas. Sirve como mapa inicial para entender que temas vienen primero, cuales se profundizan despues y como se conectan con las actividades, lecturas e infografias del curso.",
+              "Se presenta la arquitectura completa de la asignatura: el objetivo general, la ruta de aprendizaje y la secuencia semanal de contenidos. Aparecen la logica de avance del curso, las conexiones entre clases, lecturas, infografias y talleres, y la distribucion general de los temas que se desarrollan a lo largo del periodo.",
             image:
               "semanas/semana_01/00_panorama/infografias/programa_curso/v01/infografia_programa_curso_v01.png",
             md: "semanas/semana_01/00_panorama/infografias/programa_curso/v01/infografia_programa_curso_v01.md",
@@ -58,7 +58,7 @@ export const weeks = [
           {
             title: "Bienvenida al curso",
             summary:
-              "La pieza de bienvenida contextualiza el curso desde la voz del profesor, su experiencia y la manera como se espera que el estudiante se acerque al contenido. No es solo una presentacion formal: fija el tono del curso, explica la razon de ser del agilismo y anticipa que el aprendizaje se apoyara en lectura, reflexion y practica.",
+              "Aparecen la trayectoria profesional del profesor, su recorrido por roles tecnicos, operativos y de liderazgo, y el momento en que entra en contacto con las practicas agiles. El relato conecta esa experiencia con los dolores de la gestion tradicional, la adopcion progresiva del agilismo y el papel que tendran la lectura, la reflexion y la practica durante el curso.",
             image:
               "semanas/semana_01/00_panorama/infografias/bienvenida_curso/v01/infografia_bienvenida_curso_v01.png",
             md: "semanas/semana_01/00_panorama/infografias/bienvenida_curso/v01/infografia_bienvenida_curso_v01.md",
@@ -71,7 +71,7 @@ export const weeks = [
           {
             title: "Organizacion del curso",
             summary:
-              "Esta infografia traduce la logica operativa del curso a un formato rapido de consultar. Explica como se distribuyen las semanas, que tipo de contenido aparece en cada bloque y como conviene preparar el ritmo de estudio para sacar provecho a las clases, talleres y entregables.",
+              "Se describen las semanas del curso y el tipo de contenido que domina cada bloque: teoria inicial, exploracion del manifiesto, estimacion y planeacion, primera practica con Scrum, contratos, escalamiento, liderazgo y practica final. Tambien aparece la recomendacion de organizar el tiempo, el espacio de estudio y la consulta externa para acompañar el ritmo del curso.",
             image:
               "semanas/semana_01/00_panorama/infografias/clase_organizacion_curso/v01/infografia_clase_organizacion_curso_v01.png",
             md: "semanas/semana_01/00_panorama/infografias/clase_organizacion_curso/v01/infografia_clase_organizacion_curso_v01.md",
@@ -84,7 +84,7 @@ export const weeks = [
           {
             title: "Miro y entregables",
             summary:
-              "La infografia orienta el uso de Miro como espacio de trabajo colaborativo y aterriza lo que se espera en las entregas. Ayuda a entender que el tablero no es un adorno, sino un entorno para construir evidencias, ordenar ideas y consolidar el trabajo practico del curso.",
+              "Se explica el uso de Miro como espacio de trabajo colaborativo y se detallan las expectativas sobre los entregables. El tablero aparece como un lugar para organizar ideas, construir evidencias, conectar lecturas con practica y dar forma a los productos que se desarrollan durante el curso.",
             image:
               "semanas/semana_01/00_panorama/infografias/clase_miro_entregables/v01/infografia_clase_miro_entregables_v01.png",
             md: "semanas/semana_01/00_panorama/infografias/clase_miro_entregables/v01/infografia_clase_miro_entregables_v01.md",
@@ -115,7 +115,7 @@ export const weeks = [
           {
             title: "Fundamentos de la gestion de proyectos - Parte 1",
             summary:
-              "Esta pieza introduce el lenguaje base de la gestion de proyectos y ordena las variables clasicas que suelen dominar la conversacion: alcance, tiempo, costo y control. El resumen visual sirve para identificar por que la gestion tradicional tiende a volverse rigida y por que, en muchos contextos, esa rigidez termina chocando con la realidad del trabajo.",
+              "Se introducen el concepto de proyecto y las variables clasicas de alcance, tiempo, costo y control. Tambien aparecen el caos de la ejecucion, los reportes como mecanismo de seguimiento y la tension permanente entre planear con precision y responder a una realidad que rara vez se deja encerrar por completo en un plan.",
             image:
               "semanas/semana_01/01_fundamentos_gestion/infografias/fundamentos_gestion_proyectos_parte1/v01/infografia_fundamentos_gestion_proyectos_parte1_v01.png",
             md: "semanas/semana_01/01_fundamentos_gestion/infografias/fundamentos_gestion_proyectos_parte1/v01/infografia_fundamentos_gestion_proyectos_parte1_v01.md",
@@ -128,7 +128,7 @@ export const weeks = [
           {
             title: "Fundamentos de la gestion de proyectos - Parte 2",
             summary:
-              "La segunda parte amplía la mirada sobre el trabajo de proyectos y insiste en las fricciones que aparecen cuando todo se quiere resolver con control y prediccion. El valor de esta infografia esta en mostrar que los problemas no son solo de ejecucion: tambien hay una tension estructural entre planificar y adaptarse que afecta tiempos, decisiones y resultados.",
+              "Se amplía la discusión sobre la gestión de proyectos desde la relación entre control, costo y cumplimiento. Aparecen las fricciones entre predicción y adaptación, los límites del seguimiento rígido y las consecuencias de sostener una lógica excesivamente orientada al control cuando el proyecto cambia mientras avanza.",
             image:
               "semanas/semana_01/01_fundamentos_gestion/infografias/fundamentos_gestion_proyectos_parte2/v01/infografia_fundamentos_gestion_proyectos_parte2_v01.png",
             md: "semanas/semana_01/01_fundamentos_gestion/infografias/fundamentos_gestion_proyectos_parte2/v01/infografia_fundamentos_gestion_proyectos_parte2_v01.md",
@@ -163,7 +163,7 @@ export const weeks = [
           {
             title: "La era industrial y la gestion de proyectos tradicional",
             summary:
-              "Esta infografia conecta la gestion de proyectos tradicional con la logica de la era industrial: tareas secuenciales, jerarquia clara, control centralizado y expectativa de repetibilidad. El resumen ayuda a entender que muchas practicas que hoy parecen obvias nacen de una forma de producir pensada para eficiencia mecanica, no para complejidad cambiante.",
+              "Se relaciona la gestion tradicional de proyectos con la logica de la era industrial: trabajo secuencial, jerarquias definidas, control centralizado, estandarizacion y expectativa de repetibilidad. Tambien aparecen las consecuencias de ese modelo cuando se traslada a contextos complejos, donde el cambio, la incertidumbre y la dependencia entre tareas alteran por completo la promesa de previsibilidad.",
             image:
               "semanas/semana_01/02_origen_tradicional/infografias/era_industrial_gestion_proyectos_tradicional/v01/infografia_era_industrial_gestion_proyectos_tradicional_v01.png",
             md: "semanas/semana_01/02_origen_tradicional/infografias/era_industrial_gestion_proyectos_tradicional/v01/infografia_era_industrial_gestion_proyectos_tradicional_v01.md",
@@ -176,7 +176,7 @@ export const weeks = [
           {
             title: "Agilismo: vistazo introductorio",
             summary:
-              "La pieza presenta el agilismo como una respuesta practica a dolores reales de los proyectos tecnologicos y no como una moda metodologica. Su valor esta en mostrar el cambio de mentalidad: pasar de imponer planes cerrados a aprender mientras se avanza, ajustando el trabajo segun la informacion que aparece en el camino.",
+              "Se presenta el surgimiento del agilismo como respuesta a dolores concretos de los proyectos tecnologicos: rigidez, exceso de planeacion, poca adaptacion y distancia entre el plan y la realidad. El relato avanza desde el trabajo en tecnologia hacia una forma distinta de pensar los proyectos, mas cercana al aprendizaje continuo y al ajuste progresivo.",
             image:
               "semanas/semana_01/02_origen_tradicional/infografias/agilismo_vistazo_introductorio_mundo_gestion_proyectos/v01/infografia_agilismo_vistazo_introductorio_mundo_gestion_proyectos_v01.png",
             md: "semanas/semana_01/02_origen_tradicional/infografias/agilismo_vistazo_introductorio_mundo_gestion_proyectos/v01/infografia_agilismo_vistazo_introductorio_mundo_gestion_proyectos_v01.md",
@@ -207,7 +207,7 @@ export const weeks = [
           {
             title: "Historia del agilismo",
             summary:
-              "Esta infografia ubica el origen del agilismo en su contexto historico real: una epoca donde varios equipos y pensadores empezaron a notar que los modelos pesados no estaban resolviendo bien la complejidad del desarrollo de software. El resumen ayuda a leer ese momento como una convergencia de ideas, frustraciones y experimentacion que termino cristalizando en una declaracion comun.",
+              "Se reconstruye el contexto historico de los anos noventa y la acumulacion de ideas, frustraciones y experimentos que antecedieron al Manifiesto Agil. Aparecen los equipos, los debates y las busquedas compartidas que confluyeron en una declaracion comun frente a los modelos pesados de desarrollo.",
             image:
               "semanas/semana_01/03_agilismo_y_manifiesto/infografias/historia_agilismo_contexto_90s/v01/infografia_historia_agilismo_contexto_90s_v01.png",
             md: "semanas/semana_01/03_agilismo_y_manifiesto/infografias/historia_agilismo_contexto_90s/v01/infografia_historia_agilismo_contexto_90s_v01.md",
@@ -220,7 +220,7 @@ export const weeks = [
           {
             title: "Manifiesto agil y sus 4 valores",
             summary:
-              "La infografia sintetiza los cuatro valores del Manifiesto Agil y los presenta como decisiones de prioridad, no como frases decorativas. Cada valor redefine una tension concreta del trabajo: personas versus herramientas, software funcionando versus documentacion excesiva, colaboracion versus contrato rigido y adaptacion versus plan inamovible.",
+              "Se exponen los cuatro valores del Manifiesto Agil en forma de decisiones de prioridad: personas e interaccion frente a procesos y herramientas, software funcionando sobre documentacion excesiva, colaboracion con el cliente sobre negociacion contractual y respuesta al cambio por encima de seguir un plan fijo. La lectura muestra las tensiones que cada valor intenta resolver.",
             image:
               "semanas/semana_01/03_agilismo_y_manifiesto/infografias/manifiesto_agil_4_valores/v01/infografia_manifiesto_agil_4_valores_v01.png",
             md: "semanas/semana_01/03_agilismo_y_manifiesto/infografias/manifiesto_agil_4_valores/v01/infografia_manifiesto_agil_4_valores_v01.md",
@@ -252,7 +252,7 @@ export const weeks = [
           {
             title: "Principios agiles: cliente, cambio y entrega",
             summary:
-              "Esta pieza agrupa principios que ponen al cliente y al cambio en el centro del trabajo. El resumen permite ver que la agilidad no consiste en improvisar, sino en organizar el esfuerzo para entregar valor con frecuencia, sostener la colaboracion y aceptar que cambiar de rumbo puede ser parte natural del proceso.",
+              "Se agrupan principios que ponen al cliente en el centro, reconocen el cambio como parte natural del trabajo y privilegian entregas frecuentes de valor. Tambien aparecen la colaboracion cercana con el negocio, la apertura a revisar decisiones y la idea de que avanzar por incrementos permite aprender mientras se construye.",
             image:
               "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_cliente_cambio_entrega/v01/infografia_principios_agiles_cliente_cambio_entrega_v01.png",
             md: "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_cliente_cambio_entrega/v01/infografia_principios_agiles_cliente_cambio_entrega_v01.md",
@@ -265,7 +265,7 @@ export const weeks = [
           {
             title: "Principios agiles: valor entregado y calidad tecnica",
             summary:
-              "La segunda agrupacion de principios deja claro que la entrega de valor no puede separarse de la calidad tecnica. El resumen de la infografia ayuda a leer la relacion entre buenas practicas de ingenieria, sostenibilidad del ritmo de trabajo y capacidad real de seguir construyendo sin acumular deuda que luego frena al equipo.",
+              "Se desarrolla la relacion entre la entrega de valor y la calidad tecnica: un incremento util solo se sostiene si la base tecnica permite seguir construyendo sin deterioro. Aparecen la importancia del buen diseno, la excelencia tecnica, el ritmo sostenible y el efecto acumulado de la deuda cuando se sacrifica calidad por velocidad aparente.",
             image:
               "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_valor_calidad/v01/infografia_principios_agiles_valor_calidad_v01.png",
             md: "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_valor_calidad/v01/infografia_principios_agiles_valor_calidad_v01.md",
@@ -278,7 +278,7 @@ export const weeks = [
           {
             title: "Principios agiles: forma de trabajar",
             summary:
-              "Esta infografia se enfoca en la forma de organizar el trabajo cotidiano: equipos autoorganizados, colaboracion, ritmo sostenible, inspeccion y mejora continua. El resumen sirve para interpretar la agilidad como un sistema social y operativo, no como una tecnica aislada ni como una sola herramienta.",
+              "Se describen la autoorganizacion, la colaboracion diaria, el ritmo sostenible y los ciclos de inspeccion y mejora continua como rasgos de la forma de trabajo agil. La lamina muestra la agilidad como un sistema social y operativo donde la coordinacion, el aprendizaje y la adaptacion estan integrados al trabajo cotidiano.",
             image:
               "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_forma_trabajar/v01/infografia_principios_agiles_forma_trabajar_v01.png",
             md: "semanas/semana_01/04_principios_agiles/infografias/principios_agiles_forma_trabajar/v01/infografia_principios_agiles_forma_trabajar_v01.md",
@@ -305,7 +305,7 @@ export const weeks = [
           {
             title: "Introduccion a Cynefin Framework",
             summary:
-              "La infografia presenta Cynefin como una herramienta para pensar antes de actuar: distinguir si el problema es simple, complicado, complejo o caotico cambia por completo la respuesta adecuada. El resumen ayuda a conectar el marco con la gestion de proyectos porque muestra que no todos los entornos se resuelven igual y que decidir mal el tipo de problema lleva a intervenir con la estrategia equivocada.",
+              "Se presentan los cuatro dominios de Cynefin - simple, complicado, complejo y caotico - y la manera en que cada uno exige una respuesta distinta. La explicacion conecta el marco con la gestion de proyectos al mostrar que clasificar mal la naturaleza del problema conduce a aplicar estrategias equivocadas y a intervenir sin adecuacion al contexto.",
             image:
               "semanas/semana_01/05_cynefin/infografias/cynefin_framework/v01/infografia_cynefin_framework_v01.png",
             md: "semanas/semana_01/05_cynefin/infografias/cynefin_framework/v01/infografia_cynefin_framework_v01.md",
