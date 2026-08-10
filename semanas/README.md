@@ -1,8 +1,8 @@
 # Semanas
 
-Este directorio organiza el material por semana y por tema.
+Este directorio organiza el material por semana y por tema. Tambien sirve como base para la navegacion publica del sitio.
 
-## Convención
+## Convencion
 
 - `semana_01/`, `semana_02/`, etc.
 - Dentro de cada semana, separar por temas.
@@ -14,4 +14,5 @@ Este directorio organiza el material por semana y por tema.
 
 ## Estado actual
 
-La semana 1 ya está en proceso de organización dentro de esta estructura.
+La semana 1 ya esta organizada y tiene una pagina publicable en `semanas/semana_01/index.html`.
+
