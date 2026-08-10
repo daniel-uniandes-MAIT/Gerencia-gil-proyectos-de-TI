@@ -298,6 +298,10 @@ function renderSlide(slide, index, theme) {
           <div class="infographic-shell h-100">
             <img class="infographic-image" src="${joinBase(slide.image)}" alt="${slide.title}" loading="lazy">
           </div>
+          <div class="mt-3">
+            <div class="section-label mb-2">Resumen</div>
+            <p class="slide-summary mb-0">${slide.summary}</p>
+          </div>
         </div>
         <div class="col-lg-4">
           <div class="stat-card h-100">
@@ -308,7 +312,6 @@ function renderSlide(slide, index, theme) {
               </div>
               <span class="badge theme-badge rounded-pill">${index + 1}/${theme.slides.length}</span>
             </div>
-            <p class="slide-summary mb-3">${slide.summary}</p>
             <ul class="mb-4 ps-3 slide-copy">
               ${slide.points.map((point) => `<li class="mb-2">${point}</li>`).join("")}
             </ul>
