@@ -2,6 +2,7 @@ import { course, weeks } from "./mait-data.js";
 
 const base = (document.body.dataset.base || "").replace(/\/$/, "");
 const app = document.getElementById("app");
+const totalWeeks = 8;
 
 function joinBase(path) {
   return base ? `${base}/${path}` : path;
@@ -17,6 +18,30 @@ function countThemes(week) {
 
 function countContextFiles(week) {
   return week.themes.reduce((total, theme) => total + theme.context.length, 0);
+}
+
+function buildWeeksModel() {
+  const byNumber = new Map(weeks.map((week) => [week.number, week]));
+
+  return Array.from({ length: totalWeeks }, (_, index) => {
+    const number = index + 1;
+    const existing = byNumber.get(number);
+
+    if (existing) {
+      return existing;
+    }
+
+    return {
+      id: `semana_0${number}`,
+      number,
+      title: `Semana ${number}`,
+      subtitle: "Contenido pendiente",
+      status: "Pendiente",
+      path: `semanas/semana_0${number}/`,
+      overview: "Esta semana todavía no tiene contenido cargado en el repositorio.",
+      themes: [],
+    };
+  });
 }
 
 function renderNav() {
@@ -43,6 +68,9 @@ function renderFooter() {
 }
 
 function renderHero() {
+  const weeksModel = buildWeeksModel();
+  const loadedWeeks = weeks.filter((week) => week.themes.length > 0).length;
+
   return `
     <section class="hero p-4 p-lg-5 mb-4">
       <div class="row align-items-center g-4 position-relative">
@@ -58,7 +86,11 @@ function renderHero() {
             <div class="d-grid gap-3">
               <div class="badge-soft">
                 <span class="mini-pill">Semanas</span>
-                <span>${weeks.length} registrada(s)</span>
+                <span>${weeksModel.length} pestañas</span>
+              </div>
+              <div class="badge-soft">
+                <span class="mini-pill">Cargadas</span>
+                <span>${loadedWeeks} con contenido</span>
               </div>
               <div class="badge-soft">
                 <span class="mini-pill">Temas</span>
@@ -140,6 +172,21 @@ function renderTheme(theme, week) {
 }
 
 function renderWeekBody(week) {
+  const themesBlock =
+    week.themes.length > 0
+      ? `<div class="d-grid gap-4">${week.themes.map((theme) => renderTheme(theme, week)).join("")}</div>`
+      : `
+        <div class="theme-card">
+          <div class="card-body">
+            <div class="section-label mb-2">Contenido pendiente</div>
+            <h3 class="h4 mb-2">Esta semana todavia no tiene temas cargados</h3>
+            <p class="theme-summary mb-0">
+              La estructura ya esta lista para recibir sus tematicas, infografias y descripciones.
+            </p>
+          </div>
+        </div>
+      `;
+
   return `
     <section class="row g-3 align-items-stretch mb-4">
       <div class="col-lg-8">
@@ -167,14 +214,13 @@ function renderWeekBody(week) {
       </div>
     </section>
 
-    <div class="d-grid gap-4">
-      ${week.themes.map((theme) => renderTheme(theme, week)).join("")}
-    </div>
+    ${themesBlock}
   `;
 }
 
 function renderWeeksPage() {
-  const weekTabs = weeks
+  const weeksModel = buildWeeksModel();
+  const weekTabs = weeksModel
     .map(
       (week, index) => `
         <button
@@ -193,7 +239,7 @@ function renderWeeksPage() {
     )
     .join("");
 
-  const weekPanels = weeks
+  const weekPanels = weeksModel
     .map(
       (week, index) => `
         <div
